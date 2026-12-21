@@ -152,7 +152,7 @@ body{background:#101431}
 #stage #meter,#stage #switch{top:1.6%}
 @media(orientation:portrait){#stage #meter,#stage #switch{top:-22%}#bar button{padding:.3em .7em}#commands{bottom:-0%;font-size:11px}}
 </style>
-<section id=park><canvas id=sky width=1200 height=675></canvas><button id=resume hidden>揭曉上一份獎品</button><div id=bar><button id=setup>獎品設定</button><button id=ledger>抽獎紀錄</button><button id=inventory>剩餘獎品</button></div></section>
+<section id=park><canvas id=sky width=1200 height=675></canvas><button id=resume hidden>揭曉上一份獎品</button><style>#bar{gap:1.4%}#bar button{padding:.46em 1.1em}#bar #xmas{background:linear-gradient(#258470,#095245);color:white;text-shadow:0 1px #16352f}@media(max-width:650px){#bar button{font-size:clamp(10px,2.8vw,14px);padding:.35em .6em}}</style><div id=bar><button id=xmas onclick="location.href='./christmas.html'">🎄 聖誕交換禮物</button><button id=setup>獎品設定</button><button id=ledger>抽獎紀錄</button><button id=inventory>剩餘獎品</button></div></section>
 <section id=game hidden></section>
 <style>
 #switch,#card button{font-size:clamp(13px,1.48cqw,26px);background:linear-gradient(#fff7df,#ffd99d);color:#73320f;text-shadow:none;border:2px solid #fffae0;box-shadow:0 3px 0 #af532a,0 5px 10px #68280655;padding:.52em 1em}
@@ -174,9 +174,9 @@ body{background:#101431}
 <dialog id=win><div style="font-size:62px">🎁</div><h2>恭喜你抽中了</h2><h2 id=prize></h2><button class=yes onclick="this.parentNode.close()">知道了</button></dialog>
 <script>
 const $=x=>document.querySelector(x),area=$('main'),colors=['#ff7264','#60bdfe','#ffce45','#78d8ac','#bc96fa','#ff91bc','#ffa74e']
-let state={items:[["一個小小甜筒",6],["一個大甜筒",3],["一根珍珠奶茶雪糕",2],["一杯冰淇淋",6],["一盒雪米糍",3],["一包糖果",4],["一袋吸吸果凍",1],["一袋爆米花",1],["兩包媽咪麵",5],["一包薯片",2],["一包大薯片",2],["兩罐小飲品（可樂＋雪碧）",6],["一盒檸檬茶",6],["一盒小老闆紫菜芝麻卷",3],["一個超可愛筆記本",5],["一盒便利貼",2],["一根「畫重點」螢光筆",3],["一把蔬菜小尺子",5],["一本 2027 Calendar",1],["一個文具小福袋",5],["一個零食小福袋",5]],past:[]},busy=false
-try{state=JSON.parse(localStorage.melody76v1)||state}catch{}
-function persist(){try{localStorage.melody76v1=JSON.stringify(state)}catch{}}
+let state={items:[["一個小小甜筒",4],["一個大甜筒",2],["一根珍珠奶茶雪糕",2],["一根哈根達斯",1],["一盒雪米糍",2],["兩粒牛奶巧克力雪糕",3],["兩包媽咪麵",4],["兩包小薯片",3],["一包中薯片",3],["一包大薯片",1],["一罐雪碧",10],["一罐可樂",4],["任選一個文具",2],["一本 2027 Calendar",1],["一個文具小福袋",2],["一個零食小福袋",4]],past:[]},busy=false
+try{state=JSON.parse(localStorage.melody48dec21)||state}catch{}
+function persist(){try{localStorage.melody48dec21=JSON.stringify(state)}catch{}}
 function random(n){let a=new Uint32Array(1);do{crypto.getRandomValues(a)}while(a[0]>=4294967296-4294967296%n);return a[0]%n}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=random(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 const ctx=$('.globe canvas').getContext('2d')
@@ -228,7 +228,7 @@ tick()}
 function countNow(){
 let n=state.left.length
 $('#meter').textContent='剩餘 '+n+' / '+(n+state.past.length)
-$('#original').style.opacity=(n===76&&!state.past.length)?1:0
+$('#original').style.opacity=(n===48&&!state.past.length)?1:0
 }
 let timer
 function mix(){
